@@ -169,7 +169,7 @@ vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Virgin_Mobile.xml
 vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_nTelos.xml
 
 # GNSS (LPPe) - from Pacman C5.0-261112-1938
-system_ext/priv-app/LPPeService/LPPeService.apk|24397724a95455697505ca2b7c62fd36b77b1213|fb5097e7175478eaf7af8ddfb64b39b2b514944c
+system_ext/priv-app/LPPeService/LPPeService.apk|24397724a95455697505ca2b7c62fd36b77b1213|d136d4d312fdd5a75c57e86aefb7082aa70cc5d6
 
 # Graphics
 vendor/bin/hw/mt6879/android.hardware.graphics.allocator@4.0-service-mediatek.mt6879;SYMLINK=vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek
