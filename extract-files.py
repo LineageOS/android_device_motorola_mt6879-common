@@ -23,6 +23,7 @@ from extract_utils.main import (
 namespace_imports = [
     'device/motorola/mt6879-common',
     'hardware/mediatek',
+    'hardware/mediatek/libion_mtk',
     'hardware/mediatek/libmtkperf_client',
     'hardware/motorola',
 ]
