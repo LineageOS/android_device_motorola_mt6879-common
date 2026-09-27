@@ -65,8 +65,6 @@ vendor/lib64/libaal_key.so
 vendor/lib64/libappgamepq.so
 vendor/lib64/libcomposer_ext.so
 vendor/lib64/libdre.so
-vendor/lib64/libion_mtk.so
-vendor/lib64/libion_ulit.so
 vendor/lib64/libmml.so
 vendor/lib64/libmmprofile.so
 vendor/lib64/libnpagent.so;DISABLE_CHECKELF
