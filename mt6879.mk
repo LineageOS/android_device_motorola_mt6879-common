@@ -214,6 +214,10 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(COMMON_PATH)/configs/media,$(TARGET_COPY_OUT_VENDOR)/etc)
 
+# MotoActions
+PRODUCT_PACKAGES += \
+    MotoActionsMT6879
+
 # MM
 PRODUCT_PACKAGES += \
     init.zram.rc
