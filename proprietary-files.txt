@@ -3,6 +3,11 @@
 ## variant: RETAIL
 
 # Audio
+vendor/etc/AudioLog_dynamic.xml
+vendor/etc/ap_gain.bin
+vendor/etc/ap_gain_mmul.bin
+vendor/etc/aurisys_config_hifi3.xml
+vendor/etc/aurisys_config_rv.xml
 vendor/etc/permissions/com.mediatek.hardware.vow_dsp.xml
 vendor/etc/smartpa_param/AW_DSP.bin
 vendor/lib64/hw/audio.r_submix.mediatek.so;SYMLINK=vendor/lib64/hw/audio.r_submix.mt6879.so
@@ -11,6 +16,7 @@ vendor/lib64/libMtkSpeechEnh.so
 vendor/lib64/libMtkSpeechEnh_swb.so
 vendor/lib64/lib_iir.so
 vendor/lib64/libalsautils.so:vendor/lib64/libalsautils-v31.so;FIX_SONAME
+vendor/lib64/libaudio_param_parser-vnd.so
 vendor/lib64/libaudiocompensationfilter_vendor.so
 vendor/lib64/libaudiocompensationfilterc.so
 vendor/lib64/libaudiocomponentengine_vendor.so
@@ -46,9 +52,21 @@ vendor/lib64/libbluetooth_relayer.so
 vendor/lib64/libbluetoothem_mtk.so
 vendor/lib64/libbt-vendor.so
 
+# Bluetooth (Firmware)
+vendor/firmware/BT_FW.cfg
+vendor/firmware/soc7_0_ram_bt_1_1_hdr.bin
+vendor/firmware/soc7_0_ram_bt_1a_1_hdr.bin
+vendor/firmware/soc7_0_ram_bt_1b_1_hdr.bin
+
 # Connectivity
 vendor/etc/init/init.connfem.rc
 vendor/etc/init/init.conninfra.rc
+vendor/firmware/conninfra.cfg
+vendor/firmware/remoteproc_scp
+vendor/firmware/soc7_0_ram_mcu_1_1_hdr.bin
+vendor/firmware/soc7_0_ram_mcu_1a_1_hdr.bin
+vendor/firmware/soc7_0_ram_mcu_1b_1_hdr.bin
+vendor/firmware/soc7_0_ram_wmmcu_1a_1_hdr.bin
 vendor/lib64/libconnfem.so
 
 # Display
@@ -95,6 +113,16 @@ vendor/lib64/vendor.mediatek.hardware.pq@2.7.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.8.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.9.so
 
+# Display (configs)
+vendor/etc/cust_silky_brightness.xml
+vendor/etc/fstb.cfg
+vendor/etc/gbe.cfg
+
+# Display (Firmware)
+vendor/firmware/mali_csffw.bin
+vendor/firmware/mali_csffw_reload.bin
+vendor/firmware/valhall-1691526.wa
+
 # DRM
 vendor/bin/hw/android.hardware.drm@1.4-service.widevine
 vendor/etc/init/android.hardware.drm@1.4-service.widevine.rc
@@ -109,6 +137,11 @@ vendor/lib64/mediadrm/libwvdrmengine.so
 product/app/EuiccPartnerApp/EuiccPartnerApp.apk;PRESIGNED
 product/etc/permissions/privapp-permissions-com.google.android.euicc.xml
 product/priv-app/EuiccGoogle/EuiccGoogle.apk;PRESIGNED
+
+# Fuelgauge
+vendor/bin/fuelgauged
+vendor/bin/fuelgauged_nvram
+vendor/lib64/libfgauge_gm30.so
 
 # Gatekeeper
 vendor/lib64/hw/libMcGatekeeper.so;SYMLINK=vendor/lib64/hw/gatekeeper.trustonic.so
@@ -283,6 +316,18 @@ vendor/lib64/libmvpu_runtime_pub.so
 vendor/lib64/libmvpuop_mtk_cv.so
 vendor/lib64/libmvpuop_mtk_nn.so
 
+# MMS
+vendor/bin/hw/vendor.mediatek.hardware.mms@1.6-service
+vendor/etc/init/vendor.mediatek.hardware.mms@1.6-service.rc
+vendor/lib64/hw/vendor.mediatek.hardware.mms@1.6-impl.so
+vendor/lib64/vendor.mediatek.hardware.mms@1.0.so
+vendor/lib64/vendor.mediatek.hardware.mms@1.1.so
+vendor/lib64/vendor.mediatek.hardware.mms@1.2.so
+vendor/lib64/vendor.mediatek.hardware.mms@1.3.so
+vendor/lib64/vendor.mediatek.hardware.mms@1.4.so
+vendor/lib64/vendor.mediatek.hardware.mms@1.5.so
+vendor/lib64/vendor.mediatek.hardware.mms@1.6.so
+
 # Modules
 vendor/bin/init.insmod.sh
 vendor/etc/init.insmod.mt6879.cfg
@@ -300,46 +345,6 @@ vendor/etc/init/hw/init.mmi.backup.trustlet.rc
 vendor/etc/init/vendor.mmi.carrier.rc
 vendor/etc/init/vendor.mmi.cxp.rc
 vendor/etc/motorola/sensors/mot_sensor_settings.json
-
-# MMS
-vendor/bin/hw/vendor.mediatek.hardware.mms@1.6-service
-vendor/etc/init/vendor.mediatek.hardware.mms@1.6-service.rc
-vendor/lib64/hw/vendor.mediatek.hardware.mms@1.6-impl.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.0.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.1.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.2.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.3.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.4.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.5.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.6.so
-
-# Neural Networks (System)
-system/etc/public.libraries-mtk.txt
-system_ext/lib64/libapuwareapusys.mtk.so
-system_ext/lib64/libapuwareapusys_v2.mtk.so
-system_ext/lib64/libapuwarehmp.mtk.so
-system_ext/lib64/libapuwareutils.mtk.so
-system_ext/lib64/libapuwareutils_v2.mtk.so
-system_ext/lib64/libapuwarexrp.mtk.so
-system_ext/lib64/libapuwarexrp_v2.mtk.so
-system_ext/lib64/libarmnn_ndk.mtk.so
-system_ext/lib64/libcmdl_ndk.mtk.so
-system_ext/lib64/libneuron_graph_delegate.mtk.so
-system_ext/lib64/libneuronusdk_adapter.mtk.so;FIX_SONAME
-system_ext/lib64/libnir_neon_driver_ndk.mtk.so
-system_ext/lib64/libtflite_mtk.mtk.so
-system_ext/lib64/libtflite_mtk.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.apusys-V5-ndk.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.apusys@1.0.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.apusys@2.0.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.apusys@2.1.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.hmp@1.0.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.utils-V1-ndk.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.utils@1.0.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.xrp-V1-ndk.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.xrp@1.0.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.xrp@2.0.so
 
 # Neural networks
 vendor/bin/hw/android.hardware.neuralnetworks-shim-service-mtk
@@ -380,6 +385,34 @@ vendor/lib64/vendor.mediatek.hardware.neuropilot.agent@1.0.so
 vendor/lib64/vendor.mediatek.hardware.neuropilot.agent@1.1.so
 vendor/lib64/vendor.mediatek.hardware.neuropilot.agent@1.2.so
 
+# Neural Networks (System)
+system/etc/public.libraries-mtk.txt
+system_ext/lib64/libapuwareapusys.mtk.so
+system_ext/lib64/libapuwareapusys_v2.mtk.so
+system_ext/lib64/libapuwarehmp.mtk.so
+system_ext/lib64/libapuwareutils.mtk.so
+system_ext/lib64/libapuwareutils_v2.mtk.so
+system_ext/lib64/libapuwarexrp.mtk.so
+system_ext/lib64/libapuwarexrp_v2.mtk.so
+system_ext/lib64/libarmnn_ndk.mtk.so
+system_ext/lib64/libcmdl_ndk.mtk.so
+system_ext/lib64/libneuron_graph_delegate.mtk.so
+system_ext/lib64/libneuronusdk_adapter.mtk.so;FIX_SONAME
+system_ext/lib64/libnir_neon_driver_ndk.mtk.so
+system_ext/lib64/libtflite_mtk.mtk.so
+system_ext/lib64/libtflite_mtk.so
+system_ext/lib64/vendor.mediatek.hardware.apuware.apusys-V5-ndk.so
+system_ext/lib64/vendor.mediatek.hardware.apuware.apusys@1.0.so
+system_ext/lib64/vendor.mediatek.hardware.apuware.apusys@2.0.so
+system_ext/lib64/vendor.mediatek.hardware.apuware.apusys@2.1.so
+system_ext/lib64/vendor.mediatek.hardware.apuware.hmp@1.0.so
+system_ext/lib64/vendor.mediatek.hardware.apuware.utils-V1-ndk.so
+system_ext/lib64/vendor.mediatek.hardware.apuware.utils@1.0.so
+system_ext/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
+system_ext/lib64/vendor.mediatek.hardware.apuware.xrp-V1-ndk.so
+system_ext/lib64/vendor.mediatek.hardware.apuware.xrp@1.0.so
+system_ext/lib64/vendor.mediatek.hardware.apuware.xrp@2.0.so
+
 # NVRAM
 vendor/bin/hw/vendor.mediatek.hardware.nvram@1.1-service
 vendor/bin/nvram_daemon
@@ -396,9 +429,6 @@ vendor/lib64/libstorage_otp.so
 vendor/lib64/libsysenv.so
 vendor/lib64/vendor.mediatek.hardware.nvram@1.0.so
 vendor/lib64/vendor.mediatek.hardware.nvram@1.1.so
-
-# Tinyxml
-system/lib64/libtinyxml2.so:vendor/lib64/libtinyxml2-v31.so;FIX_SONAME
 
 # Power
 vendor/lib64/vendor.mediatek.hardware.power@1.1.so
@@ -488,6 +518,23 @@ vendor/lib64/vendor.mediatek.hardware.mdmonitor@1.0.so
 vendor/lib64/vendor.mediatek.hardware.nwk_opt@1.0.so
 vendor/lib64/vendor.mediatek.hardware.radio_op@3.0.so
 
+# Radio (IMS)
+vendor/bin/hw/vtservice_hidl
+vendor/bin/lbs_hidl_service
+vendor/bin/volte_clientapi_ua
+vendor/etc/init/init.vtservice_hidl.rc
+vendor/etc/init/lbs_hidl_service.rc
+vendor/etc/init/volte_clientapi_ua.rc
+vendor/lib64/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so
+vendor/lib64/lbs_hidl_service-impl.so
+vendor/lib64/libmmagent.so
+vendor/lib64/libmtkshifter_vendor.so
+vendor/lib64/libmtksysutils.so
+vendor/lib64/vendor.mediatek.hardware.clientapi@1.0.so
+vendor/lib64/vendor.mediatek.hardware.mmagent@1.0.so
+vendor/lib64/vendor.mediatek.hardware.mmagent@1.1.so
+vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE_SUFFIX=_vendor
+
 # Radio (MTK-IMS) - from Pacman B4.1-260813-0941
 system_ext/bin/vtservice|4a8759f67cc4f238983c57193d88d1cc13956e06
 system_ext/etc/init/init.vtservice.rc|50a2249906edc06059b443513db47a2ddc0490dc
@@ -514,23 +561,6 @@ system_ext/priv-app/ImsService/ImsService.apk|2ab7de89728b43c3bf78a395153323e124
 system_ext/priv-app/MtkGbaService/MtkGbaService.apk|f7b8f38c7fb81dd47c30d6feee63ce8ff2f00fd4
 system_ext/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk|d20b88c787fed1348ae8709bf24e99537067ac6d
 
-# Radio (IMS)
-vendor/bin/hw/vtservice_hidl
-vendor/bin/lbs_hidl_service
-vendor/bin/volte_clientapi_ua
-vendor/etc/init/init.vtservice_hidl.rc
-vendor/etc/init/lbs_hidl_service.rc
-vendor/etc/init/volte_clientapi_ua.rc
-vendor/lib64/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so
-vendor/lib64/lbs_hidl_service-impl.so
-vendor/lib64/libmmagent.so
-vendor/lib64/libmtkshifter_vendor.so
-vendor/lib64/libmtksysutils.so
-vendor/lib64/vendor.mediatek.hardware.clientapi@1.0.so
-vendor/lib64/vendor.mediatek.hardware.mmagent@1.0.so
-vendor/lib64/vendor.mediatek.hardware.mmagent@1.1.so
-vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE_SUFFIX=_vendor
-
 # Sensors
 vendor/lib64/hw/sensors.mediatek.V2.0.so;SYMLINK=vendor/lib64/hw/sensors.mt6879.so
 vendor/lib64/libhfmanager.so
@@ -544,6 +574,9 @@ vendor/bin/hw/tetheroffloadservice
 vendor/etc/init/tetheroffloadservice.rc
 vendor/lib64/libforkexecwrap.so
 vendor/lib64/libifcutils_mtk.so
+
+# Tinyxml
+system/lib64/libtinyxml2.so:vendor/lib64/libtinyxml2-v31.so;FIX_SONAME
 
 # Trusted Execution Environment (TEE)
 vendor/bin/hw/vendor.trustonic.tee@1.1-service
@@ -563,3 +596,7 @@ vendor/bin/wmt_launcher
 vendor/bin/wmt_loader
 vendor/etc/init/init.wlan_drv.rc
 vendor/lib64/meta_wifi_data.so
+
+# WIFI (firmware)
+vendor/firmware/WIFI_RAM_CODE_soc7_0_1a_1.bin
+vendor/firmware/txpowerctrl_na.cfg
